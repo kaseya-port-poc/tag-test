@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  app:
+    image: ${IMAGE:-ghcr.io/kaseya-port-poc/app:latest}
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVICE_NAME=${SERVICE_NAME:-app}
+      - ENVIRONMENT=${ENVIRONMENT:-dev}
+      - SERVICE_VERSION=1.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
